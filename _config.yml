@@ -1,0 +1,17 @@
+title: Public Data Notes
+description: Notes on collecting public data with Apify Actors - Telegram channels, job boards, app reviews, news, tenders and filings - without drama.
+url: "https://graph-lgtm.github.io"
+baseurl: ""
+author: Graph
+github_username: graph-lgtm
+theme: minima
+show_excerpts: true
+permalink: /:year/:month/:day/:title/
+header_pages:
+  - actors.md
+  - about.md
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude:
+  - README.md
