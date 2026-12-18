@@ -109,6 +109,8 @@ reviews.to_csv("reviews.csv", index=False)
 
 Runnable copies of this, plus Node.js and curl versions and redacted output samples, are in the GitHub repositories: [app-store-scraper](https://github.com/graph-lgtm/app-store-scraper) and [google-play-scraper](https://github.com/graph-lgtm/google-play-scraper).
 
+If you want to see real output before running anything: [App Store reviews of finance apps, five storefronts](https://huggingface.co/datasets/wferewrgg/app-store-finance-reviews-2026-12) on Hugging Face holds 4,973 reviews of 149 banking, crypto, budgeting, investing and money-transfer apps from the US, UK, Germany, France and Ukraine, all from one run of the App Store Actor. The dataset card has the exact input and the run cost eight cents.
+
 ## Cost
 
 Both Actors charge $0.10 per 1,000 rows, with no per-run fee, on every Apify plan. Five thousand reviews are fifty cents. The proxy traffic the App Store Actor uses is included in that price. The free Apify plan's monthly credit is enough to try either one.
