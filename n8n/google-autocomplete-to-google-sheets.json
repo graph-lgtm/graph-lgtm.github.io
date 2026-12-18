@@ -1,0 +1,327 @@
+{
+  "name": "Collect Google Autocomplete keyword ideas into Google Sheets with Apify",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "ce3a027b-ff98-4304-8927-21e65013a5a9",
+      "name": "Every Monday morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1b40220c-082d-454b-bb12-860c2c365200",
+              "name": "seedKeywords",
+              "value": "standing desk, ergonomic chair",
+              "type": "string"
+            },
+            {
+              "id": "1b71543c-d748-4aaf-9407-a93e0831fe5c",
+              "name": "language",
+              "value": "en",
+              "type": "string"
+            },
+            {
+              "id": "a359f77b-ad65-434d-91b9-6a30ffa30324",
+              "name": "country",
+              "value": "us",
+              "type": "string"
+            },
+            {
+              "id": "007b5f8b-f5cf-41ac-83d3-0aaba8e679fd",
+              "name": "source",
+              "value": "google",
+              "type": "string"
+            },
+            {
+              "id": "237e241f-7350-4554-88b5-34d6bdd47e44",
+              "name": "expandAlphabet",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "c919d0e0-ff78-4e7e-8178-b1e4b14be08b",
+              "name": "expandQuestions",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "6e6e94e8-f56b-4516-a001-cbb43b241c54",
+              "name": "expandPrepositions",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "167252af-13ee-41d9-b1ca-9da38647f86b",
+              "name": "expandModifiers",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "2656b2d8-e7a1-412b-9658-eb1479635edf",
+              "name": "maxSuggestionsPerKeyword",
+              "value": 200,
+              "type": "number"
+            },
+            {
+              "id": "9e5c5923-ca4d-47d3-9ec8-a8553955665e",
+              "name": "maxResults",
+              "value": 1000,
+              "type": "number"
+            },
+            {
+              "id": "23eda251-d027-40f0-9434-da533a7b7ce9",
+              "name": "onlyNew",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "fdc3079d-a50b-40a0-b941-fe0e16af8649",
+              "name": "stateName",
+              "value": "n8n-weekly-keywords",
+              "type": "string"
+            },
+            {
+              "id": "25117918-3207-4090-a7b9-464291468071",
+              "name": "googleSheetUrl",
+              "value": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit",
+              "type": "string"
+            },
+            {
+              "id": "dee819f8-2cba-4037-a6e6-0a375a1aa357",
+              "name": "sheetName",
+              "value": "Keywords",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cc38227e-2a22-449f-bf47-5a7e91a6559e",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/graphphd~google-autocomplete-scraper/run-sync-get-dataset-items?clean=true",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  keywords: $('Settings').item.json.seedKeywords.split(',').map(k => k.trim()).filter(k => k.length > 0),\n  language: $('Settings').item.json.language,\n  country: $('Settings').item.json.country,\n  source: $('Settings').item.json.source,\n  expandAlphabet: $('Settings').item.json.expandAlphabet,\n  expandQuestions: $('Settings').item.json.expandQuestions,\n  expandPrepositions: $('Settings').item.json.expandPrepositions,\n  expandModifiers: $('Settings').item.json.expandModifiers,\n  maxSuggestionsPerKeyword: $('Settings').item.json.maxSuggestionsPerKeyword,\n  maxResults: $('Settings').item.json.maxResults,\n  onlyNew: $('Settings').item.json.onlyNew,\n  stateName: $('Settings').item.json.stateName || undefined\n}) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "aa52c081-78ce-4eae-bf5f-09141555bc67",
+      "name": "Run Google Autocomplete Scraper on Apify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.googleSheetUrl }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.sheetName }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "b59ea012-b270-4e82-abcc-e1029c5afd69",
+      "name": "Append rows to the keyword sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        20,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Google Autocomplete keyword ideas to Google Sheets (weekly)\n\n### How it works\nEvery Monday at 08:00 it sends your seed keywords to the **Google Autocomplete Scraper** Actor on Apify. The Actor expands each seed with a-z/0-9 suffixes and question words (prepositions and commercial modifiers optional) and returns one row per unique suggestion with its seed, query, modifier, rank, relevance score, locale, search URL and timestamp. The rows are appended to a Google Sheet. With `onlyNew` on (default) later runs add only suggestions not seen before, so the sheet becomes a weekly log of new search phrases for SEO, content and PPC planning.\n\n### Setup\n1. Create a free Apify account and copy a personal API token (Settings > API & Integrations).\n2. In n8n add a **Header Auth** credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN`. Select it in the Apify node.\n3. Create a Google Sheet with an empty tab (e.g. `Keywords`); add a **Google Sheets OAuth2** credential and select it in the Sheets node.\n4. Open **Settings** and replace the placeholders: seeds, language, country, expansions, spreadsheet URL and tab name.\n5. Click **Test workflow**, check the sheet, then activate.\n\nPrice: $0.10 per 1,000 result rows plus $0.001 per run, the same on every Apify plan; the free plan's monthly credit covers a first run. Two seeds with default expansions: about 300 rows, about $0.03.\n\n### Customization\nChange the trigger day and hour, the `source` (google, youtube, shopping, news, images) or the caps (`maxResults`, `maxSuggestionsPerKeyword`); set `onlyNew` to false for the full list every week (rows then repeat). The Apify call waits up to 120 s; raise the timeout in the Apify node for long seed lists. No rows means nothing is appended.\n\nDisclosure: the Actor is built and maintained by the template author.\n",
+        "height": 1120,
+        "width": 640
+      },
+      "id": "33af0b66-379b-463f-a431-11b27677bedd",
+      "name": "Sticky Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1500,
+        -460
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Weekly trigger\nRuns every Monday at 08:00 in the workflow's timezone. Change the day or hour here, or click **Test workflow** to run it now.",
+        "height": 360,
+        "width": 240,
+        "color": 7
+      },
+      "id": "7b0f8203-b4bb-4089-bc75-e009163bd281",
+      "name": "Sticky Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -830,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Settings\nEvery value you need to change is in this node; the note below explains each field. Nothing else in the workflow needs editing.",
+        "height": 360,
+        "width": 240,
+        "color": 7
+      },
+      "id": "6ea0c306-2796-49b9-9208-ec7a5fe764b3",
+      "name": "Sticky Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -570,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Apify run (paid)\nStarts the Actor and waits for its result rows (up to 120 s). Needs a **Header Auth** credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN`.",
+        "height": 360,
+        "width": 240,
+        "color": 7
+      },
+      "id": "b336feed-e94e-4343-a0eb-f6fcfa1508de",
+      "name": "Sticky Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -310,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Google Sheets\nAppends one row per suggestion; columns are mapped automatically from the Actor's field names. The tab can be empty (the header row is written) or already have the column names in row 1.",
+        "height": 360,
+        "width": 240,
+        "color": 7
+      },
+      "id": "3002dfb7-082e-41fa-a38c-c589eea33c43",
+      "name": "Sticky Note 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -50,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Settings: values to change\n- **seedKeywords** - comma-separated seeds, e.g. `standing desk, ergonomic chair` (51 Google requests per seed with the default expansions; requests are free, rows are paid)\n- **language** / **country** - Google `hl` / `gl` codes, e.g. `en` / `us`; country may be left empty\n- **source** - `google`, `youtube`, `shopping`, `news` or `images`\n- **expandAlphabet** (a-z, 0-9), **expandQuestions** (how, what, why...), **expandPrepositions** (for, with, vs...), **expandModifiers** (best, cheap, free...) - true or false\n- **maxSuggestionsPerKeyword** - cap per seed, 0 = no cap. **maxResults** - cap per run; you pay per saved row\n- **onlyNew** - true: later runs add only suggestions not seen before (memory kept in your Apify account under **stateName**); false: the full list every run\n- **googleSheetUrl** - the URL of your spreadsheet. **sheetName** - the tab name, e.g. `Keywords`",
+        "height": 340,
+        "width": 1120,
+        "color": 7
+      },
+      "id": "bf5f2079-f789-47e1-8e6e-3ba2a987d9b6",
+      "name": "Sticky Note 6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -830,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday morning": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Google Autocomplete Scraper on Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Google Autocomplete Scraper on Apify": {
+      "main": [
+        [
+          {
+            "node": "Append rows to the keyword sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {}
+}
