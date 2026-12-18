@@ -21,6 +21,8 @@ Both stores return rating distributions, version, price and category on the app 
 
 Two Actors do the reading: [App Store Scraper](https://apify.com/graphphd/app-store-scraper) and [Google Play Scraper](https://apify.com/graphphd/google-play-scraper). Each returns `app` rows (details, ratings histogram, price, version) and `review` rows in one dataset, with filters that run before a row is saved or charged.
 
+*Availability, December 2026: App Store Scraper is live in the Store. The Store page of Google Play Scraper opens in mid-January 2027, because Apify lets a new account publish five Actors per month. Until then it runs by invitation: [open an issue](https://github.com/graph-lgtm/google-play-scraper/issues/new) with the email of your Apify account and I will share it with you.*
+
 The App Store input for "recent one- and two-star reviews of Instagram in the US and the UK":
 
 ```json

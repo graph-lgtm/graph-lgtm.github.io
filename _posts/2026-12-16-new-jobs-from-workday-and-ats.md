@@ -23,6 +23,8 @@ Between Workday and those eight ATS systems you cover most companies with more t
 
 Two Actors do the reading: [Workday Jobs Scraper](https://apify.com/graphphd/workday-jobs-scraper) for Workday sites and [ATS Jobs Scraper](https://apify.com/graphphd/ats-jobs-scraper) for the eight ATS boards. Both return flat rows with the same shape run after run, both take filters, and both have an "only new rows" mode. A watchlist is three steps.
 
+*Availability, December 2026: ATS Jobs Scraper is live in the Store. The Store page of Workday Jobs Scraper opens in mid-January 2027, because Apify lets a new account publish five Actors per month. Until then it runs by invitation: [open an issue](https://github.com/graph-lgtm/workday-jobs-scraper/issues/new) with the email of your Apify account and I will share it with you.*
+
 **1. List the sites.** Workday takes career site URLs; the ATS Actor takes board URLs or `system:slug` shorthands and lets you mix systems in one run:
 
 ```json

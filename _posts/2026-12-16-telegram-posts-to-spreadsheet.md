@@ -28,6 +28,8 @@ The third door is the one that scales for public channels. Its limits are worth 
 
 I packaged the third approach as an Apify Actor, [Telegram Channel Scraper](https://apify.com/graphphd/telegram-channel-scraper). You paste channel usernames or links, set a cap, press Start, and get one row per post: `id`, `url`, `channel`, `date`, `text`, `textHtml`, `views`, `author` (the post signature when the channel uses one), `forwardedFrom`, `replyToUrl`, `links`, `hashtags`, `mentions`, photos, videos, documents, poll question, reactions and a `scrapedAt` timestamp. The dataset downloads as JSON, CSV or Excel, or you read it through the API.
 
+*Availability, December 2026: the Store page of this Actor opens in mid-January 2027. Apify lets a new account publish five Actors per month, and the first five went ahead of it. Until then it runs by invitation: [open an issue](https://github.com/graph-lgtm/telegram-channel-scraper/issues/new) with the email of your Apify account and I will share the Actor with you. The input and output below apply unchanged.*
+
 The input for the "twelve channels, six months" request:
 
 ```json
