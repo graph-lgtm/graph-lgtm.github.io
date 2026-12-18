@@ -75,6 +75,8 @@ Schedule the run daily in Apify Console and attach an integration (Slack, email,
 
 Workday rows carry `title`, `url`, `company`, `site`, `location`, `postedOnText`, `postedAt`, `postedDaysAgo`, `postedAtApproximate`, `bulletFields` (the extra facts the site shows, such as job type and requisition id) and `scrapedAt`. ATS rows carry `ats`, `company`, `title`, `url`, `location` and `locations`, `department`, `employmentType`, `workplaceType`, `remote`, `publishedAt`, `updatedAt`, `requisitionId` and `postedDaysAgo`. Redacted samples and runnable Python, Node.js and curl examples are in the GitHub repositories: [workday-jobs-scraper](https://github.com/graph-lgtm/workday-jobs-scraper) and [ats-jobs-scraper](https://github.com/graph-lgtm/ats-jobs-scraper).
 
+To see real output before running anything: [Tech job postings with full descriptions from 47 company career pages](https://huggingface.co/datasets/wferewrgg/ats-jobs-tech-companies-2026-12) on Hugging Face holds 5,317 postings from Stripe, Airbnb, Coinbase, Databricks, OpenAI, Anthropic, Notion and forty other companies, collected with one run of the ATS Actor for four cents of platform usage. The dataset card has the exact input.
+
 ## From Python, into one table
 
 ```python
