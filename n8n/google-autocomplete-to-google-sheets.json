@@ -81,13 +81,13 @@
             {
               "id": "2656b2d8-e7a1-412b-9658-eb1479635edf",
               "name": "maxSuggestionsPerKeyword",
-              "value": 200,
+              "value": 0,
               "type": "number"
             },
             {
               "id": "9e5c5923-ca4d-47d3-9ec8-a8553955665e",
               "name": "maxResults",
-              "value": 1000,
+              "value": 2000,
               "type": "number"
             },
             {
@@ -188,7 +188,7 @@
     },
     {
       "parameters": {
-        "content": "## Google Autocomplete keyword ideas to Google Sheets (weekly)\n\n### How it works\nEvery Monday at 08:00 it sends your seed keywords to the **Google Autocomplete Scraper** Actor on Apify. The Actor expands each seed with a-z/0-9 suffixes and question words (prepositions and commercial modifiers optional) and returns one row per unique suggestion with its seed, query, modifier, rank, relevance score, locale, search URL and timestamp. The rows are appended to a Google Sheet. With `onlyNew` on (default) later runs add only suggestions not seen before, so the sheet becomes a weekly log of new search phrases for SEO, content and PPC planning.\n\n### Setup\n1. Create a free Apify account and copy a personal API token (Settings > API & Integrations).\n2. In n8n add a **Header Auth** credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN`. Select it in the Apify node.\n3. Create a Google Sheet with an empty tab (e.g. `Keywords`); add a **Google Sheets OAuth2** credential and select it in the Sheets node.\n4. Open **Settings** and replace the placeholders: seeds, language, country, expansions, spreadsheet URL and tab name.\n5. Click **Test workflow**, check the sheet, then activate.\n\nPrice: $0.10 per 1,000 result rows plus $0.001 per run, the same on every Apify plan; the free plan's monthly credit covers a first run. Two seeds with default expansions: about 300 rows, about $0.03.\n\n### Customization\nChange the trigger day and hour, the `source` (google, youtube, shopping, news, images) or the caps (`maxResults`, `maxSuggestionsPerKeyword`); set `onlyNew` to false for the full list every week (rows then repeat). The Apify call waits up to 120 s; raise the timeout in the Apify node for long seed lists. No rows means nothing is appended.\n\nDisclosure: the Actor is built and maintained by the template author.\n",
+        "content": "## Google Autocomplete keyword ideas to Google Sheets (weekly)\n\n### How it works\nEvery Monday at 08:00 it sends your seed keywords to the **Google Autocomplete Scraper** Actor on Apify. The Actor expands each seed with a-z/0-9 suffixes and question words (prepositions and commercial modifiers optional) and returns one row per unique suggestion with its seed, query, modifier, rank, relevance score, locale, search URL and timestamp. The rows are appended to a Google Sheet. With `onlyNew` on (default) later runs add only suggestions not seen before, so the sheet becomes a weekly log of new search phrases for SEO, content and PPC planning.\n\n### Setup\n1. Create a free Apify account and copy a personal API token (Settings > API & Integrations).\n2. In n8n add a **Header Auth** credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN`. Select it in the Apify node.\n3. Create a Google Sheet with an empty tab (e.g. `Keywords`); add a **Google Sheets OAuth2** credential and select it in the Sheets node.\n4. Open **Settings** and replace the placeholders: seeds, language, country, expansions, spreadsheet URL and tab name.\n5. Click **Test workflow**, check the sheet, then activate.\n\nPrice: $0.10 per 1,000 result rows plus $0.001 per run, the same on every Apify plan; the free plan's monthly credit covers a first run. Two seeds with the default expansions: about 1,350 suggestions on the first run, about $0.14; later runs add only phrases that were not delivered before.\n\n### Customization\nChange the trigger day and hour, the `source` (google, youtube, shopping, news, images) or the caps (`maxResults` limits the cost of one run; `maxSuggestionsPerKeyword` caps one seed, and with a cap the next runs first deliver the rest of the backlog); set `onlyNew` to false for the full list every week (rows then repeat). The Apify call waits up to 120 s; raise the timeout in the Apify node for long seed lists. No rows means nothing is appended.\n\nDisclosure: the Actor is built and maintained by the template author.\n",
         "height": 1120,
         "width": 640
       },
